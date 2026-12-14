@@ -51,14 +51,32 @@ const hrefWhatsapp = enlaceWhatsapp(
           <span>{SITIO.estudioWebLabel}</span>
           <small class="pie-pendiente">{SITIO.estudioWebPendiente}</small>
         </li>
-        <li>
-          <a href={SITIO.instagramUrl} target="_blank" rel="noopener noreferrer">
-            Instagram {SITIO.instagramHandle}
+        <li class="pie-redes-fila">
+          <a
+            class="pie-red"
+            href={SITIO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram de 1903 Arquitectos (${SITIO.instagramHandle}, se abre en una nueva pestaña)`}
+            title={`Instagram ${SITIO.instagramHandle}`}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
           </a>
-        </li>
-        <li>
-          <a href={SITIO.facebookUrl} target="_blank" rel="noopener noreferrer">
-            Facebook 1903 Arquitectos
+          <a
+            class="pie-red"
+            href={SITIO.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de 1903 Arquitectos (se abre en una nueva pestaña)"
+            title="Facebook 1903 Arquitectos"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5H17.8V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H8.4V13h2.7v8h3.4z" />
+            </svg>
           </a>
         </li>
         <li>
@@ -70,7 +88,7 @@ const hrefWhatsapp = enlaceWhatsapp(
   </div>
 
   <div class="contenedor pie-base">
-    <p>© 2026 {SITIO.nombreCorto} · {SITIO.razonSocial} (RUC {SITIO.ruc})</p>
+    <p>© 2026 {SITIO.nombreCorto} · {SITIO.razonSocial}</p>
     <a class="pie-subir" href="#arriba">Volver arriba ↑</a>
   </div>
 </footer>
@@ -160,6 +178,36 @@ const hrefWhatsapp = enlaceWhatsapp(
     display: block;
     font-size: 0.78rem;
     color: var(--tinta-suave);
+  }
+
+  .pie-redes-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.25rem;
+  }
+
+  .pie-lista a.pie-red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 9, 10, 0.28);
+    color: var(--vino);
+    transition:
+      background-color 0.22s var(--ease-out),
+      color 0.22s var(--ease-out),
+      border-color 0.22s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pie-lista a.pie-red:hover {
+      background: var(--vino);
+      border-color: var(--vino);
+      color: var(--marfil);
+    }
   }
 
   .pie-base {
