@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  titulo="Página no encontrada | Churana"
+  descripcion="La página solicitada no existe dentro del showroom Churana."
+  noindex={true}
+>
+  <section class="error-404">
+    <div class="contenedor error-404-caja">
+      <p class="ceja">Error 404</p>
+      <h1 class="titulo-editorial error-404-titulo">No encontramos esta página</h1>
+      <p class="error-404-texto">
+        El enlace puede haber cambiado o la dirección escrita no corresponde a una sección activa de
+        Churana.
+      </p>
+      <div class="error-404-acciones">
+        <a class="boton boton--vino" href="/">Volver al inicio</a>
+        <a class="boton boton--borde-vino" href="/marcas/">Ver marcas aliadas</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-404 {
+    padding-block: clamp(8rem, 16vw, 12rem) clamp(5rem, 10vw, 8rem);
+    min-height: 70dvh;
+    display: flex;
+    align-items: center;
+  }
+
+  .error-404-caja {
+    max-width: 620px;
+  }
+
+  .error-404-titulo {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    margin-bottom: 1rem;
+  }
+
+  .error-404-texto {
+    margin: 0 0 2rem;
+    color: var(--tinta-suave);
+    font-size: 1.05rem;
+  }
+
+  .error-404-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

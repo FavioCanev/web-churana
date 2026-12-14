@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import BarraNavegacion from '../components/BarraNavegacion.astro';
+import PiePagina from '../components/PiePagina.astro';
+import { SITIO } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  sobrePortada?: boolean;
+  rutaActual?: 'inicio' | 'marcas' | 'marca';
+  noindex?: boolean;
+}
+
+const {
+  titulo,
+  descripcion = SITIO.descripcionSeo,
+  sobrePortada = false,
+  rutaActual = 'inicio',
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+  </head>
+  <body id="arriba">
+    <a class="saltar-contenido" href="#contenido-principal">Saltar al contenido</a>
+
+    <BarraNavegacion sobrePortada={sobrePortada} rutaActual={rutaActual} />
+
+    <main id="contenido-principal" tabindex="-1">
+      <slot />
+    </main>
+
+    <PiePagina />
+  </body>
+</html>

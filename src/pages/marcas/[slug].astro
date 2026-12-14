@@ -1,0 +1,1249 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MARCAS, type Marca } from '../../data/marcas';
+import { enlaceWhatsapp } from '../../data/sitio';
+
+export function getStaticPaths() {
+  return MARCAS.map((marca) => ({
+    params: { slug: marca.slug },
+    props: { marca },
+  }));
+}
+
+interface Props {
+  marca: Marca;
+}
+
+const { marca } = Astro.props;
+
+const lineas = Array.from(new Set(marca.productos.map((p) => p.linea)));
+const conteoPorLinea = new Map<string, number>();
+for (const p of marca.productos) {
+  conteoPorLinea.set(p.linea, (conteoPorLinea.get(p.linea) ?? 0) + 1);
+}
+
+const atiendeDirecto =
+  marca.comercial.atencionWeb.toLowerCase().includes('derivación') && marca.contactoPublico.whatsapp;
+
+const telefonoConsulta = atiendeDirecto ? marca.contactoPublico.whatsapp! : undefined;
+
+function enlaceProducto(nombreProducto: string) {
+  return enlaceWhatsapp(
+    `Hola, quisiera consultar por "${nombreProducto}" de ${marca.nombre} visto en Churana.`,
+    telefonoConsulta
+  );
+}
+
+const enlaceGeneralMarca = enlaceWhatsapp(
+  `Hola, quisiera información y cotización sobre ${marca.nombre} en Churana.`,
+  telefonoConsulta
+);
+---
+
+<BaseLayout
+  titulo={`${marca.nombre} | Churana`}
+  descripcion={`${marca.nombre} en el showroom Churana: ${marca.descripcionCorta}`}
+  rutaActual="marca"
+>
+  <!-- Cabecera de marca -->
+  <section class="marca-hero">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/marcas/">Marcas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{marca.nombre}</span>
+      </nav>
+
+      {
+        marca.estadoLegal === 'pendiente-legal' && (
+          <div class="aviso-propuesta" role="note">
+            <strong>Propuesta interna:</strong> esta ficha reúne la información preliminar cargada
+            en Drive. Sus datos completos y autorizaciones legales están pendientes antes de salir a
+            producción.
+          </div>
+        )
+      }
+
+      {
+        marca.proximamente && (
+          <div class="aviso-propuesta" role="note">
+            <strong>Próximamente:</strong> {marca.nombre} ya cuenta con espacio reservado en
+            Churana. Estamos esperando la entrega de su ficha, logotipo y catálogo oficial.
+          </div>
+        )
+      }
+
+      <div class="marca-hero-reja">
+        <div>
+          <div class="marca-logo-fila">
+            {
+              marca.logoClaro ? (
+                <img
+                  src={marca.logoClaro.src}
+                  width={marca.logoClaro.width}
+                  height={marca.logoClaro.height}
+                  alt={`Logotipo de ${marca.nombre}`}
+                  class="marca-logo"
+                />
+              ) : (
+                <span class="marca-wordmark">{marca.nombre}</span>
+              )
+            }
+          </div>
+
+          <p class="ceja">{marca.rubro}</p>
+          <h1 class="titulo-editorial marca-titulo">{marca.nombre}</h1>
+          {marca.eslogan && <p class="marca-eslogan">«{marca.eslogan}»</p>}
+          <p class="marca-resumen">{marca.descripcionCorta}</p>
+
+          <div class="marca-metadatos">
+            {marca.pais && <span>Origen: {marca.pais}</span>}
+            {marca.anioFundacion && <span>Desde {marca.anioFundacion}</span>}
+            {marca.certificaciones && <span>Certificaciones: {marca.certificaciones}</span>}
+          </div>
+
+          <div class="marca-hero-acciones">
+            <a
+              class="boton boton--vino"
+              href={enlaceGeneralMarca}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar por WhatsApp
+            </a>
+            {
+              marca.productos.length > 0 && (
+                <a class="boton boton--borde-vino" href="#productos-marca">
+                  Ver {marca.productos.length} productos
+                </a>
+              )
+            }
+            {
+              marca.proyectos.length > 0 && (
+                <a class="boton boton--borde-vino" href="#proyectos-marca">
+                  Ver {marca.proyectos.length} proyectos
+                </a>
+              )
+            }
+          </div>
+        </div>
+
+        <div class="marca-hero-imagen-caja">
+          {
+            marca.imagenDestacada ? (
+              <Image
+                src={marca.imagenDestacada}
+                alt={`Imagen destacada de ${marca.nombre}`}
+                widths={[600, 1000]}
+                sizes="(max-width: 900px) 100vw, 520px"
+                class="marca-hero-imagen"
+              />
+            ) : (
+              <div class="marca-hero-placeholder">
+                <span>{marca.nombre}</span>
+                <small>Material gráfico en preparación</small>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Historia y diferenciales -->
+  <section class="marca-historia">
+    <div class="contenedor historia-reja">
+      <div>
+        <p class="ceja">Respaldo y trayectoria</p>
+        <h2 class="titulo-editorial seccion-titulo">Sobre {marca.nombre}</h2>
+        <div class="historia-parrafos">
+          {marca.descripcionLarga.map((parrafo) => <p>{parrafo}</p>)}
+        </div>
+      </div>
+
+      <div class="diferenciales-caja">
+        <p class="ceja">Diferenciales clave</p>
+        <ul class="diferenciales-lista">
+          {marca.diferenciales.map((item) => <li>{item}</li>)}
+        </ul>
+        {
+          marca.lineasDeclaradas && (
+            <p class="lineas-declaradas">
+              <strong>Líneas declaradas:</strong> {marca.lineasDeclaradas}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos propios de la marca (con filtro interno por línea) -->
+  {
+    marca.productos.length > 0 && (
+      <section id="productos-marca" class="productos-seccion">
+        <div class="contenedor">
+          <div class="seccion-cabecera">
+            <div>
+              <p class="ceja">Catálogo de {marca.nombre}</p>
+              <h2 class="titulo-editorial seccion-titulo">
+                Productos de la marca ({marca.productos.length})
+              </h2>
+              {marca.notaProductos && <p class="seccion-nota">{marca.notaProductos}</p>}
+            </div>
+
+            {lineas.length > 1 && (
+              <div
+                class="filtros-linea"
+                role="group"
+                aria-label={`Filtrar productos de ${marca.nombre} por línea`}
+              >
+                <button
+                  type="button"
+                  class="filtro-pill es-activo"
+                  data-linea="todas"
+                  aria-pressed="true"
+                >
+                  Todos ({marca.productos.length})
+                </button>
+                {lineas.map((linea) => (
+                  <button type="button" class="filtro-pill" data-linea={linea} aria-pressed="false">
+                    {linea} ({conteoPorLinea.get(linea) ?? 0})
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="productos-reja">
+            {marca.productos.map((prod) => (
+              <article class="producto-tarjeta" data-producto-linea={prod.linea}>
+                <div class="producto-media">
+                  {prod.imagen ? (
+                    <Image
+                      src={prod.imagen}
+                      alt={prod.nombre}
+                      widths={[400, 700]}
+                      sizes="(max-width: 900px) 100vw, 300px"
+                      class="producto-img"
+                    />
+                  ) : (
+                    <div class="producto-placeholder">
+                      <span>{prod.linea}</span>
+                      <small>Foto pendiente de sincronizar</small>
+                    </div>
+                  )}
+                </div>
+
+                <div class="producto-cuerpo">
+                  <p class="producto-linea">{prod.linea}</p>
+                  <h3 class="producto-nombre">{prod.nombre}</h3>
+                  <p class="producto-desc">{prod.descripcion}</p>
+
+                  <dl class="producto-especs">
+                    {prod.medidas && (
+                      <div>
+                        <dt>Medidas</dt>
+                        <dd>{prod.medidas}</dd>
+                      </div>
+                    )}
+                    {prod.acabados && (
+                      <div>
+                        <dt>Acabados</dt>
+                        <dd>{prod.acabados}</dd>
+                      </div>
+                    )}
+                    {prod.materiales && (
+                      <div>
+                        <dt>Material</dt>
+                        <dd>{prod.materiales}</dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  {prod.notaImagen && <p class="producto-nota-img">{prod.notaImagen}</p>}
+
+                  <div class="producto-pie">
+                    <div class="producto-precio">
+                      {typeof prod.precio === 'number' ? (
+                        <>
+                          <strong>S/ {prod.precio.toFixed(2)}</strong>
+                          {prod.unidadPrecio && <span>{prod.unidadPrecio}</span>}
+                        </>
+                      ) : (
+                        <strong>Consultar precio</strong>
+                      )}
+                    </div>
+                    <a
+                      class="boton boton--borde-vino producto-cta"
+                      href={enlaceProducto(prod.nombre)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Consultar
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Catálogos PDF cuando existan -->
+  {
+    marca.catalogosPdf.length > 0 && (
+      <section class="catalogos-seccion">
+        <div class="contenedor">
+          <p class="ceja">Documentación técnica</p>
+          <h2 class="titulo-editorial seccion-titulo">Catálogos PDF de {marca.nombre}</h2>
+          <p class="seccion-nota">
+            Archivos recibidos en Drive; puedes solicitarlos directamente por WhatsApp mientras se
+            habilita la descarga web directa.
+          </p>
+          <div class="catalogos-lista">
+            {marca.catalogosPdf.map((cat) => (
+              <div class="catalogo-item">
+                <div>
+                  <strong>{cat.nombre}</strong>
+                  <span>Archivo: {cat.archivo}</span>
+                </div>
+                <a
+                  class="boton boton--borde-vino"
+                  href={enlaceProducto(`Catálogo PDF: ${cat.nombre}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Solicitar PDF
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Proyectos de referencia propios de la marca -->
+  {
+    marca.proyectos.length > 0 && (
+      <section id="proyectos-marca" class="proyectos-seccion">
+        <div class="contenedor">
+          <div class="seccion-cabecera">
+            <div>
+              <p class="ceja">Obras ejecutadas por {marca.nombre}</p>
+              <h2 class="titulo-editorial seccion-titulo">
+                Proyectos de referencia ({marca.proyectos.length})
+              </h2>
+            </div>
+          </div>
+
+          <div class="proyectos-reja">
+            {marca.proyectos.map((proy) => (
+              <article class="proyecto-tarjeta">
+                <div class="proyecto-media">
+                  {proy.imagen ? (
+                    <button
+                      type="button"
+                      class="proyecto-zoom-btn"
+                      data-zoom-src={proy.imagen.src}
+                      data-zoom-titulo={proy.nombre}
+                      data-zoom-sub={`${proy.ciudad ?? ''} ${proy.anio ?? ''} · ${proy.arquitecto ?? marca.nombre}`.trim()}
+                      aria-label={`Ampliar fotografía de ${proy.nombre}`}
+                    >
+                      <Image
+                        src={proy.imagen}
+                        alt={proy.nombre}
+                        widths={[500, 900]}
+                        sizes="(max-width: 900px) 100vw, 400px"
+                        class="proyecto-img"
+                      />
+                      <span class="proyecto-zoom-tag">Ampliar +</span>
+                    </button>
+                  ) : (
+                    <div class="proyecto-placeholder">
+                      <span class="etiqueta-interna">
+                        {proy.soloVideo ? 'Video de referencia' : 'Foto pendiente'}
+                      </span>
+                      <strong>{proy.nombre}</strong>
+                    </div>
+                  )}
+                </div>
+
+                <div class="proyecto-cuerpo">
+                  <div class="proyecto-meta">
+                    {proy.tipo && <span>{proy.tipo}</span>}
+                    {proy.ciudad && <span>· {proy.ciudad}</span>}
+                    {proy.anio && <span>· {proy.anio}</span>}
+                  </div>
+                  <h3 class="proyecto-nombre">{proy.nombre}</h3>
+                  {proy.descripcion && <p class="proyecto-desc">{proy.descripcion}</p>}
+                  {proy.productosUsados && (
+                    <p class="proyecto-productos">
+                      <strong>Aplicado:</strong> {proy.productosUsados}
+                    </p>
+                  )}
+                  {proy.arquitecto && (
+                    <p class="proyecto-autor">
+                      <strong>Crédito:</strong> {proy.arquitecto}
+                    </p>
+                  )}
+                  {proy.notaMedia && <p class="proyecto-nota">{proy.notaMedia}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Condiciones comerciales y contacto de la marca -->
+  <section class="comercial-seccion">
+    <div class="contenedor comercial-reja">
+      <div class="comercial-bloque">
+        <p class="ceja">Condiciones comerciales</p>
+        <h2 class="titulo-editorial seccion-titulo">Cotización, entrega y respaldo</h2>
+        <dl class="comercial-lista">
+          <div>
+            <dt>Canal de atención</dt>
+            <dd>{marca.comercial.atencionWeb}</dd>
+          </div>
+          <div>
+            <dt>Modalidad de precios</dt>
+            <dd>{marca.comercial.modalidadPrecios}</dd>
+          </div>
+          <div>
+            <dt>Tiempo de entrega</dt>
+            <dd>{marca.comercial.entrega}</dd>
+          </div>
+          <div>
+            <dt>Cobertura</dt>
+            <dd>{marca.comercial.cobertura}</dd>
+          </div>
+          <div>
+            <dt>Formas de pago</dt>
+            <dd>{marca.comercial.pagos}</dd>
+          </div>
+          <div>
+            <dt>Garantía</dt>
+            <dd>{marca.comercial.garantia}</dd>
+          </div>
+          {
+            marca.comercial.instalacion && (
+              <div>
+                <dt>Instalación / posventa</dt>
+                <dd>{marca.comercial.instalacion}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Stock en showroom</dt>
+            <dd>{marca.comercial.stockShowroom}</dd>
+          </div>
+          {
+            marca.comercial.beneficio1903 && (
+              <div>
+                <dt>Beneficio 1903</dt>
+                <dd>{marca.comercial.beneficio1903}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <div class="comercial-bloque comercial-bloque--contacto">
+        <p class="ceja">Contacto e información pública</p>
+        <h2 class="titulo-editorial seccion-titulo">Atención sobre {marca.nombre}</h2>
+        <div class="contacto-detalles">
+          {
+            marca.contactoPublico.direcciones && marca.contactoPublico.direcciones.length > 0 && (
+              <div>
+                <strong>Sedes / puntos de venta:</strong>
+                <ul>
+                  {marca.contactoPublico.direcciones.map((d) => (
+                    <li>{d}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          {
+            marca.contactoPublico.horario && (
+              <p>
+                <strong>Horario:</strong> {marca.contactoPublico.horario}
+              </p>
+            )
+          }
+          {
+            marca.contactoPublico.web && (
+              <p>
+                <strong>Web:</strong>{' '}
+                <a href={marca.contactoPublico.web} target="_blank" rel="noopener noreferrer">
+                  {marca.contactoPublico.web}
+                </a>
+              </p>
+            )
+          }
+        </div>
+
+        <div class="contacto-acciones">
+          <a
+            class="boton boton--vino"
+            href={enlaceGeneralMarca}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {atiendeDirecto ? `Escribir a ${marca.nombre}` : 'Consultar por WhatsApp Churana'}
+          </a>
+          <a class="boton boton--borde-vino" href="/marcas/">← Todas las marcas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor ampliado (Lightbox) para proyectos -->
+  <dialog class="visor-dialog" data-visor aria-label="Vista ampliada de proyecto">
+    <div class="visor-caja">
+      <button type="button" class="visor-cerrar" data-visor-cerrar aria-label="Cerrar vista ampliada">
+        ×
+      </button>
+      <img src="" alt="" class="visor-img" data-visor-img />
+      <div class="visor-pie">
+        <strong data-visor-titulo></strong>
+        <span data-visor-sub></span>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .marca-hero {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    background: var(--marfil);
+    border-bottom: 1px solid var(--borde-sutil);
+  }
+
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+
+  .migas a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .aviso-propuesta {
+    margin-bottom: 1.75rem;
+    padding: 0.85rem 1.15rem;
+    background: var(--beige);
+    border-left: 3px solid var(--vino);
+    color: var(--vino);
+    font-size: 0.92rem;
+  }
+
+  .marca-hero-reja {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .marca-logo-fila {
+    margin-bottom: 1rem;
+  }
+
+  .marca-logo {
+    max-height: 44px;
+    max-width: 190px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .marca-wordmark {
+    font-family: var(--fuente-titulo);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--vino);
+  }
+
+  .marca-titulo {
+    font-size: clamp(2.6rem, 5vw, 4.1rem);
+  }
+
+  .marca-eslogan {
+    margin: 0.5rem 0 0;
+    font-family: var(--fuente-titulo);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--vino-2);
+  }
+
+  .marca-resumen {
+    margin: 1rem 0 1.4rem;
+    font-size: 1.04rem;
+    color: var(--tinta-suave);
+    max-width: 56ch;
+  }
+
+  .marca-metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.84rem;
+    color: var(--vino);
+    font-weight: 500;
+  }
+
+  .marca-hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .marca-hero-acciones .boton {
+    padding: 0.65rem 1.2rem;
+    font-size: 0.78rem;
+  }
+
+  .marca-hero-imagen-caja {
+    border-radius: var(--radio);
+    overflow: hidden;
+    border: 1px solid var(--borde-sutil);
+    background: var(--beige);
+    aspect-ratio: 4 / 3;
+  }
+
+  .marca-hero-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .marca-hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: var(--vino);
+    color: var(--marfil);
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+  }
+
+  .marca-hero-placeholder small {
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--beige-texto);
+  }
+
+  /* Historia */
+  .marca-historia {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    background: var(--beige);
+  }
+
+  .historia-reja {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .seccion-titulo {
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    margin-bottom: 1rem;
+  }
+
+  .seccion-nota {
+    margin: 0.4rem 0 0;
+    color: var(--tinta-suave);
+    max-width: 66ch;
+    font-size: 0.94rem;
+  }
+
+  .historia-parrafos p {
+    margin: 0 0 1rem;
+    color: var(--tinta);
+  }
+
+  .diferenciales-caja {
+    padding: 1.75rem;
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    align-self: start;
+  }
+
+  .diferenciales-lista {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--tinta);
+  }
+
+  .lineas-declaradas {
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde-sutil);
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+  }
+
+  /* Productos por marca */
+  .productos-seccion {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--marfil);
+  }
+
+  .seccion-cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .filtros-linea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filtro-pill {
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 9, 10, 0.24);
+    background: transparent;
+    color: var(--vino);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+
+  .filtro-pill.es-activo {
+    background: var(--vino);
+    color: var(--marfil);
+    border-color: var(--vino);
+  }
+
+  .productos-reja {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .producto-tarjeta {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    background: var(--marfil);
+    overflow: hidden;
+  }
+
+  .producto-tarjeta[hidden] {
+    display: none;
+  }
+
+  .producto-media {
+    aspect-ratio: 4 / 3;
+    background: var(--beige);
+    overflow: hidden;
+  }
+
+  .producto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .producto-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--vino);
+  }
+
+  .producto-placeholder span {
+    font-family: var(--fuente-titulo);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .producto-placeholder small {
+    font-size: 0.76rem;
+    color: var(--tinta-suave);
+  }
+
+  .producto-cuerpo {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  .producto-linea {
+    margin: 0 0 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--vino-2);
+  }
+
+  .producto-nombre {
+    margin: 0 0 0.45rem;
+    font-family: var(--fuente-titulo);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--vino);
+  }
+
+  .producto-desc {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+  }
+
+  .producto-especs {
+    margin: 0 0 0.9rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--tinta);
+  }
+
+  .producto-especs div {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 0.4rem;
+  }
+
+  .producto-especs dt {
+    color: var(--tinta-suave);
+  }
+
+  .producto-especs dd {
+    margin: 0;
+  }
+
+  .producto-nota-img {
+    margin: 0 0 0.75rem;
+    font-size: 0.74rem;
+    font-style: italic;
+    color: var(--tinta-suave);
+  }
+
+  .producto-pie {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--borde-sutil);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .producto-precio {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .producto-precio strong {
+    font-size: 1rem;
+    color: var(--vino);
+  }
+
+  .producto-precio span {
+    font-size: 0.75rem;
+    color: var(--tinta-suave);
+  }
+
+  .producto-cta {
+    min-height: 36px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  /* Catálogos PDF */
+  .catalogos-seccion {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+    background: var(--beige);
+    border-top: 1px solid var(--borde-sutil);
+  }
+
+  .catalogos-lista {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .catalogo-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+  }
+
+  .catalogo-item strong {
+    display: block;
+    color: var(--vino);
+  }
+
+  .catalogo-item span {
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+  }
+
+  /* Proyectos de la marca */
+  .proyectos-seccion {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--beige);
+    border-top: 1px solid var(--borde-sutil);
+  }
+
+  .proyectos-reja {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .proyecto-tarjeta {
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proyecto-media {
+    aspect-ratio: 4 / 3;
+    background: var(--vino);
+    overflow: hidden;
+  }
+
+  .proyecto-zoom-btn {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .proyecto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .proyecto-zoom-tag {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(38, 18, 19, 0.74);
+    color: var(--marfil);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proyecto-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    text-align: center;
+    background: var(--beige);
+    color: var(--vino);
+  }
+
+  .proyecto-cuerpo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .proyecto-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vino-2);
+  }
+
+  .proyecto-nombre {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--vino);
+  }
+
+  .proyecto-desc,
+  .proyecto-productos,
+  .proyecto-autor,
+  .proyecto-nota {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--tinta-suave);
+  }
+
+  .proyecto-nota {
+    font-style: italic;
+    font-size: 0.78rem;
+  }
+
+  /* Comercial */
+  .comercial-seccion {
+    padding-block: clamp(3.5rem, 7vw, 5rem);
+    background: var(--marfil);
+    border-top: 1px solid var(--borde-sutil);
+  }
+
+  .comercial-reja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .comercial-lista {
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .comercial-lista div {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--borde-sutil);
+    font-size: 0.92rem;
+  }
+
+  .comercial-lista dt {
+    font-weight: 600;
+    color: var(--vino);
+  }
+
+  .comercial-lista dd {
+    margin: 0;
+    color: var(--tinta-suave);
+  }
+
+  .comercial-bloque--contacto {
+    padding: 1.85rem;
+    background: var(--beige);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    align-self: start;
+  }
+
+  .contacto-detalles {
+    margin: 1.25rem 0 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+  }
+
+  .contacto-detalles ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1.15rem;
+  }
+
+  .contacto-detalles a {
+    color: var(--vino);
+    word-break: break-word;
+  }
+
+  .contacto-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Lightbox */
+  .visor-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(94vw, 980px);
+    max-height: 92dvh;
+  }
+
+  .visor-dialog::backdrop {
+    background: rgba(24, 8, 9, 0.82);
+    backdrop-filter: blur(6px);
+  }
+
+  .visor-caja {
+    position: relative;
+    background: var(--marfil);
+    color: var(--vino);
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+
+  .visor-cerrar {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 247, 242, 0.3);
+    background: rgba(38, 18, 19, 0.8);
+    color: var(--marfil);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .visor-img {
+    max-height: 76dvh;
+    width: 100%;
+    object-fit: contain;
+    background: #1b0a0b;
+  }
+
+  .visor-pie {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .visor-pie span {
+    font-size: 0.86rem;
+    color: var(--tinta-suave);
+  }
+
+  @media (max-width: 1120px) {
+    .productos-reja {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .marca-hero-reja,
+    .historia-reja,
+    .comercial-reja,
+    .catalogos-lista,
+    .proyectos-reja {
+      grid-template-columns: 1fr;
+    }
+
+    .productos-reja {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .productos-reja {
+      grid-template-columns: 1fr;
+    }
+
+    .comercial-lista div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
+
+<script>
+  // Filtro por línea dentro de la marca
+  const filtros = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-linea]'));
+  const productos = Array.from(document.querySelectorAll<HTMLElement>('[data-producto-linea]'));
+
+  filtros.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const linea = btn.dataset.linea ?? 'todas';
+      filtros.forEach((b) => {
+        const activo = b === btn;
+        b.classList.toggle('es-activo', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      productos.forEach((p) => {
+        const coincide = linea === 'todas' || p.dataset.productoLinea === linea;
+        p.hidden = !coincide;
+      });
+    });
+  });
+
+  // Visor lightbox de proyectos
+  const dialog = document.querySelector<HTMLDialogElement>('[data-visor]');
+  const visorImg = document.querySelector<HTMLImageElement>('[data-visor-img]');
+  const visorTitulo = document.querySelector<HTMLElement>('[data-visor-titulo]');
+  const visorSub = document.querySelector<HTMLElement>('[data-visor-sub]');
+  const btnCerrar = document.querySelector<HTMLButtonElement>('[data-visor-cerrar]');
+  const zoomBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zoom-src]'));
+
+  zoomBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dialog || !visorImg || !visorTitulo || !visorSub) return;
+      visorImg.src = btn.dataset.zoomSrc ?? '';
+      visorImg.alt = btn.dataset.zoomTitulo ?? '';
+      visorTitulo.textContent = btn.dataset.zoomTitulo ?? '';
+      visorSub.textContent = btn.dataset.zoomSub ?? '';
+      dialog.showModal();
+    });
+  });
+
+  btnCerrar?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (ev) => {
+    if (ev.target === dialog) dialog.close();
+  });
+</script>

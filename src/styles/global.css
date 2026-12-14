@@ -1,0 +1,263 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/jost/300.css";
+@import "@fontsource/jost/400.css";
+@import "@fontsource/jost/500.css";
+@import "@fontsource/jost/600.css";
+
+:root {
+  --vino: #53090a;
+  --vino-2: #721a1c;
+  --marfil: #faf7f2;
+  --beige: #f3ede4;
+  --beige-texto: #e8d8c5;
+  --tinta: #261213;
+  --tinta-suave: #5e3d3e;
+  --borde-sutil: rgba(83, 9, 10, 0.14);
+  --borde-claro: rgba(250, 247, 242, 0.22);
+
+  --fuente-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --fuente-cuerpo: "Jost", system-ui, -apple-system, sans-serif;
+
+  /* Curvas del sistema de movimiento (skill animate) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --contenedor: 1240px;
+  --radio: 4px;
+  --radio-isla: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--marfil);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--marfil);
+  color: var(--tinta);
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vino);
+  outline-offset: 3px;
+}
+
+.saltar-contenido {
+  position: fixed;
+  left: 1rem;
+  top: -120px;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  background: var(--vino);
+  color: var(--marfil);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radio);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
+  outline: 2px solid var(--marfil);
+}
+
+.contenedor {
+  width: min(var(--contenedor), calc(100% - clamp(2rem, 6vw, 5rem)));
+  margin-inline: auto;
+}
+
+.ceja {
+  margin: 0 0 0.75rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vino-2);
+}
+
+.ceja--clara {
+  color: var(--beige-texto);
+}
+
+.titulo-editorial {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--vino);
+}
+
+.etiqueta-proyeccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  background: rgba(38, 18, 19, 0.74);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  border-radius: 999px;
+  color: var(--marfil);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.etiqueta-interna {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(83, 9, 10, 0.28);
+  background: var(--beige);
+  color: var(--vino);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.24s var(--ease-out),
+    color 0.24s var(--ease-out),
+    border-color 0.24s var(--ease-out),
+    transform 0.18s var(--ease-out);
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+.boton--vino {
+  background: var(--vino);
+  color: var(--marfil);
+  border-color: var(--vino);
+}
+
+.boton--marfil {
+  background: var(--marfil);
+  color: var(--vino);
+  border-color: var(--marfil);
+}
+
+.boton--borde-claro {
+  background: rgba(250, 247, 242, 0.08);
+  color: var(--marfil);
+  border-color: rgba(250, 247, 242, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.boton--borde-vino {
+  background: transparent;
+  color: var(--vino);
+  border-color: rgba(83, 9, 10, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton--vino:hover {
+    background: var(--vino-2);
+    border-color: var(--vino-2);
+  }
+
+  .boton--marfil:hover {
+    background: var(--beige-texto);
+    border-color: var(--beige-texto);
+  }
+
+  .boton--borde-claro:hover {
+    background: var(--marfil);
+    color: var(--vino);
+    border-color: var(--marfil);
+  }
+
+  .boton--borde-vino:hover {
+    background: var(--vino);
+    color: var(--marfil);
+    border-color: var(--vino);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

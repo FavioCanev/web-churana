@@ -1,0 +1,807 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO, enlaceWhatsapp } from '../data/sitio';
+import { MARCAS, MARCAS_ACTIVAS, MARCAS_PROXIMAS } from '../data/marcas';
+import renderPortada from '../assets/renders/render-05.webp';
+import renderMaterioteca from '../assets/renders/render-04.webp';
+import renderDomotica from '../assets/renders/render-03.webp';
+import renderGaleria from '../assets/renders/render-02.webp';
+import mapaEstudio from '../assets/mapa-estudio.png';
+
+const hrefVisita = enlaceWhatsapp(
+  'Hola, quisiera agendar una visita al showroom Churana en Jr. Amancaes 262, Cajamarca.'
+);
+
+const dcormural = MARCAS.find((m) => m.slug === 'dcormural')!;
+const spautom = MARCAS.find((m) => m.slug === 'spautom')!;
+const admosfera = MARCAS.find((m) => m.slug === 'admosfera')!;
+const jardines = MARCAS.find((m) => m.slug === 'jardines-verticales')!;
+---
+
+<BaseLayout titulo="Churana | Showroom de materiales" sobrePortada={true} rutaActual="inicio">
+  <!-- 1. PORTADA -->
+  <section class="portada">
+    <div class="portada-fondo">
+      <Image
+        src={renderPortada}
+        alt="Vista interior del showroom Churana de 1903 Arquitectos en Cajamarca"
+        widths={[900, 1440]}
+        sizes="100vw"
+        class="portada-imagen"
+        loading="eager"
+      />
+      <div class="portada-velo" aria-hidden="true"></div>
+    </div>
+
+    <div class="contenedor portada-contenido">
+      <div class="portada-meta">
+        <span class="etiqueta-proyeccion">Proyección</span>
+        <span class="portada-ubicacion">Jr. Amancaes 262 · Cajamarca</span>
+      </div>
+
+      <h1 class="portada-titulo">Materiales que definen el espacio.</h1>
+      <p class="portada-bajada">
+        Churana es el showroom de arquitectura, acabados y tecnología residencial de 1903
+        Arquitectos.
+      </p>
+
+      <div class="portada-acciones">
+        <a
+          class="boton boton--marfil"
+          href={hrefVisita}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agendar visita al showroom Churana por WhatsApp (se abre en una nueva pestaña)"
+        >
+          Agendar visita
+        </a>
+        <a class="boton boton--borde-claro" href="/marcas/">Explorar marcas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ESPACIOS Y MATERIALES (estilo Porcelanosa) -->
+  <section id="espacios" class="espacios">
+    <div class="contenedor">
+      <header class="espacios-cabecera">
+        <div>
+          <p class="ceja">Espacios y materiales</p>
+          <h2 class="titulo-editorial espacios-titulo">
+            Revestimientos, domótica, aroma y vegetación en un mismo recorrido.
+          </h2>
+        </div>
+        <p class="espacios-intro">
+          Cada especialidad del showroom se explora a detalle dentro de la ficha de su marca, con
+          productos, fichas y proyectos reales de referencia.
+        </p>
+      </header>
+
+      <!-- Bloque protagonista ancho -->
+      <a class="espacio-tarjeta espacio-tarjeta--protagonista" href={`/marcas/${dcormural.slug}/`}>
+        <Image
+          src={renderMaterioteca}
+          alt="Materioteca del showroom con revestimientos murales y muestras de acabado"
+          widths={[800, 1400]}
+          sizes="(max-width: 900px) 100vw, 1240px"
+          class="espacio-img"
+        />
+        <div class="espacio-velo" aria-hidden="true"></div>
+        <span class="etiqueta-proyeccion espacio-badge">Proyección</span>
+        <div class="espacio-texto">
+          <p class="espacio-categoria">{dcormural.rubro}</p>
+          <h3 class="espacio-nombre">{dcormural.nombre}</h3>
+          <p class="espacio-sub">{dcormural.lineasDeclaradas}</p>
+          <span class="espacio-ver">Ver 41 productos y proyectos&nbsp;→</span>
+        </div>
+      </a>
+
+      <!-- Grilla asimétrica de 2 columnas -->
+      <div class="espacios-grilla">
+        <a class="espacio-tarjeta espacio-tarjeta--alta" href={`/marcas/${spautom.slug}/`}>
+          <Image
+            src={renderDomotica}
+            alt="Espacio arquitectónico para soluciones de iluminación y domótica en Churana"
+            widths={[600, 1000]}
+            sizes="(max-width: 900px) 100vw, 600px"
+            class="espacio-img"
+          />
+          <div class="espacio-velo" aria-hidden="true"></div>
+          <span class="etiqueta-proyeccion espacio-badge">Proyección</span>
+          <div class="espacio-texto">
+            <p class="espacio-categoria">{spautom.rubro}</p>
+            <h3 class="espacio-nombre">{spautom.nombre}</h3>
+            <p class="espacio-sub">{spautom.eslogan}</p>
+            <span class="espacio-ver">Ver 9 soluciones y 11 proyectos&nbsp;→</span>
+          </div>
+        </a>
+
+        <div class="espacios-columna-apilada">
+          <a class="espacio-tarjeta espacio-tarjeta--media" href={`/marcas/${admosfera.slug}/`}>
+            {
+              admosfera.imagenDestacada && (
+                <Image
+                  src={admosfera.imagenDestacada}
+                  alt="Difusores ambientales de Admosfera"
+                  widths={[600, 1000]}
+                  sizes="(max-width: 900px) 100vw, 600px"
+                  class="espacio-img"
+                />
+              )
+            }
+            <div class="espacio-velo" aria-hidden="true"></div>
+            <span class="etiqueta-proyeccion espacio-badge">Propuesta interna</span>
+            <div class="espacio-texto">
+              <p class="espacio-categoria">{admosfera.rubro}</p>
+              <h3 class="espacio-nombre">{admosfera.nombre}</h3>
+              <p class="espacio-sub">{admosfera.eslogan}</p>
+              <span class="espacio-ver">Explorar adelanto&nbsp;→</span>
+            </div>
+          </a>
+
+          <a class="espacio-tarjeta espacio-tarjeta--media" href={`/marcas/${jardines.slug}/`}>
+            {
+              jardines.imagenDestacada && (
+                <Image
+                  src={jardines.imagenDestacada}
+                  alt="Muro verde y sistema de enredaderas en arquitectura interior"
+                  widths={[600, 1000]}
+                  sizes="(max-width: 900px) 100vw, 600px"
+                  class="espacio-img"
+                />
+              )
+            }
+            <div class="espacio-velo" aria-hidden="true"></div>
+            <span class="etiqueta-proyeccion espacio-badge">Propuesta interna</span>
+            <div class="espacio-texto">
+              <p class="espacio-categoria">{jardines.rubro}</p>
+              <h3 class="espacio-nombre">{jardines.nombre}</h3>
+              <p class="espacio-sub">Muros verdes, macetas y paisajismo interior</p>
+              <span class="espacio-ver">Explorar adelanto&nbsp;→</span>
+            </div>
+          </a>
+        </div>
+
+        <a class="espacio-tarjeta espacio-tarjeta--cierre" href="/marcas/">
+          <Image
+            src={renderGaleria}
+            alt="Exhibidor de muestras y área de asesoría en Churana"
+            widths={[800, 1400]}
+            sizes="(max-width: 900px) 100vw, 1240px"
+            class="espacio-img"
+          />
+          <div class="espacio-velo" aria-hidden="true"></div>
+          <span class="etiqueta-proyeccion espacio-badge">Proyección</span>
+          <div class="espacio-texto">
+            <p class="espacio-categoria">Directorio completo</p>
+            <h3 class="espacio-nombre">Asesoría directa en Cajamarca</h3>
+            <p class="espacio-sub">
+              Apertura prevista: {SITIO.aperturaPrevista} · {SITIO.direccion}
+            </p>
+            <span class="espacio-ver">Ver todas las marcas&nbsp;→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MARCAS ALIADAS (estilo Decorlux sobre fondo rojo vino) -->
+  <section id="marcas" class="banda-marcas">
+    <div class="contenedor">
+      <div class="banda-marcas-cabecera">
+        <div>
+          <p class="ceja ceja--clara">Marcas aliadas</p>
+          <h2 class="titulo-editorial banda-marcas-titulo">
+            Respaldo técnico en cada especialidad.
+          </h2>
+        </div>
+        <a class="boton boton--borde-claro" href="/marcas/">Directorio de marcas</a>
+      </div>
+
+      <div class="decorlux-grilla">
+        {
+          MARCAS_ACTIVAS.map((marca) => (
+            <a class="decorlux-item" href={`/marcas/${marca.slug}/`}>
+              <div class="decorlux-logo-caja">
+                {marca.logoBlanco ? (
+                  <img
+                    src={marca.logoBlanco.src}
+                    width={marca.logoBlanco.width}
+                    height={marca.logoBlanco.height}
+                    alt={`Logotipo de ${marca.nombre}`}
+                    class="decorlux-logo"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="decorlux-wordmark">{marca.nombre.toUpperCase()}</span>
+                )}
+              </div>
+              <span class="decorlux-rubro">{marca.categoriaDecorlux}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      {
+        MARCAS_PROXIMAS.length > 0 && (
+          <div class="decorlux-proximas">
+            <span class="decorlux-proximas-label">Próximas incorporaciones:</span>
+            <div class="decorlux-proximas-lista">
+              {MARCAS_PROXIMAS.map((m) => (
+                <a href={`/marcas/${m.slug}/`} class="decorlux-proxima-pill">
+                  <span>{m.nombre}</span>
+                  <small>Próximamente</small>
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 4. VISÍTANOS -->
+  <section id="visitanos" class="visitanos">
+    <div class="contenedor visitanos-reja">
+      <div class="visitanos-info">
+        <p class="ceja">Visítanos</p>
+        <h2 class="titulo-editorial visitanos-titulo">Te esperamos en Jr. Amancaes 262.</h2>
+        <p class="visitanos-apertura">
+          Apertura prevista: <strong>{SITIO.aperturaPrevista}</strong>{' '}
+          <span class="visitanos-nota-pendiente">({SITIO.notaApertura})</span>
+        </p>
+
+        <dl class="visitanos-datos">
+          <div>
+            <dt>Dirección</dt>
+            <dd>
+              {SITIO.direccion}
+              <span class="visitanos-sub">{SITIO.notaDireccion}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Horario</dt>
+            <dd>
+              {SITIO.horario}
+              <span class="visitanos-sub">{SITIO.notaSinCita}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a href={hrefVisita} target="_blank" rel="noopener noreferrer">
+                {SITIO.whatsappNumero}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>
+              <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="visitanos-acciones">
+          <a class="boton boton--vino" href={hrefVisita} target="_blank" rel="noopener noreferrer">
+            Agendar visita por WhatsApp
+          </a>
+          <a class="boton boton--borde-vino" href={`mailto:${SITIO.correo}`}>Enviar correo</a>
+        </div>
+      </div>
+
+      <div class="visitanos-mapa-caja">
+        <div class="visitanos-mapa-marco">
+          <Image
+            src={mapaEstudio}
+            alt="Mapa de ubicación del showroom Churana en Jr. Amancaes 262, Cajamarca"
+            widths={[640, 1024]}
+            sizes="(max-width: 900px) 100vw, 580px"
+            class="visitanos-mapa-img"
+          />
+          <a
+            class="boton boton--vino visitanos-mapa-btn"
+            href={SITIO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Cómo llegar a Jr. Amancaes 262 en Google Maps (se abre en una nueva pestaña)"
+          >
+            Cómo llegar ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* 1. Portada */
+  .portada {
+    position: relative;
+    min-height: clamp(640px, 92dvh, 920px);
+    display: flex;
+    align-items: flex-end;
+    padding-top: 6rem;
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+    color: var(--marfil);
+    overflow: hidden;
+  }
+
+  .portada-fondo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .portada-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .portada-velo {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(38, 18, 19, 0.78) 0%, rgba(38, 18, 19, 0.42) 55%, rgba(38, 18, 19, 0.14) 100%),
+      linear-gradient(180deg, rgba(38, 18, 19, 0.44) 0%, rgba(38, 18, 19, 0.25) 45%, rgba(38, 18, 19, 0.86) 100%);
+  }
+
+  .portada-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin-left: clamp(1rem, 6vw, calc((100vw - var(--contenedor)) / 2));
+  }
+
+  .portada-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .portada-ubicacion {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--marfil);
+    text-shadow: 0 1px 10px rgba(24, 8, 9, 0.7);
+  }
+
+  .portada-titulo {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--marfil);
+  }
+
+  .portada-bajada {
+    margin: 1.25rem 0 2rem;
+    max-width: 48ch;
+    font-size: clamp(1rem, 1.3vw, 1.16rem);
+    color: var(--beige-texto);
+  }
+
+  .portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* 2. Espacios y materiales */
+  .espacios {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    background: var(--marfil);
+  }
+
+  .espacios-cabecera {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .espacios-titulo {
+    font-size: clamp(2.15rem, 4.2vw, 3.4rem);
+  }
+
+  .espacios-intro {
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 1rem;
+  }
+
+  .espacio-tarjeta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    border-radius: var(--radio);
+    text-decoration: none;
+    color: var(--marfil);
+    background: var(--vino);
+  }
+
+  .espacio-tarjeta--protagonista {
+    height: clamp(340px, 48vw, 540px);
+    margin-bottom: clamp(1.15rem, 2.2vw, 1.75rem);
+  }
+
+  .espacios-grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.15rem, 2.2vw, 1.75rem);
+  }
+
+  .espacio-tarjeta--alta {
+    min-height: clamp(440px, 52vw, 660px);
+  }
+
+  .espacios-columna-apilada {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.15rem, 2.2vw, 1.75rem);
+  }
+
+  .espacio-tarjeta--media {
+    min-height: clamp(240px, 25vw, 320px);
+  }
+
+  .espacio-tarjeta--cierre {
+    grid-column: 1 / -1;
+    height: clamp(280px, 34vw, 390px);
+  }
+
+  .espacio-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .espacio-velo {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(38, 18, 19, 0.62) 0%, rgba(38, 18, 19, 0.42) 70%),
+      linear-gradient(180deg, rgba(38, 18, 19, 0.42) 0%, rgba(38, 18, 19, 0.78) 100%);
+    transition: background-color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+  }
+
+  .espacio-badge {
+    position: absolute;
+    top: 1.15rem;
+    left: 1.15rem;
+    z-index: 2;
+  }
+
+  .espacio-texto {
+    position: relative;
+    z-index: 2;
+    padding: 3.4rem 2rem 2.25rem;
+    max-width: 560px;
+  }
+
+  .espacio-categoria {
+    margin: 0 0 0.45rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--beige-texto);
+  }
+
+  .espacio-nombre {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--marfil);
+  }
+
+  .espacio-sub {
+    margin: 0.65rem auto 1rem;
+    font-size: 0.94rem;
+    color: rgba(250, 247, 242, 0.92);
+    max-width: 48ch;
+  }
+
+  .espacio-ver {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(250, 247, 242, 0.62);
+    padding-bottom: 0.2rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .espacio-tarjeta:hover .espacio-img {
+      transform: scale(1.035);
+    }
+
+    .espacio-tarjeta:hover .espacio-velo {
+      opacity: 0.88;
+    }
+  }
+
+  /* 3. Marcas aliadas (Decorlux sobre vino) */
+  .banda-marcas {
+    background: var(--vino);
+    color: var(--marfil);
+    padding-block: clamp(4.5rem, 9vw, 7rem);
+  }
+
+  .banda-marcas-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .banda-marcas-titulo {
+    color: var(--marfil);
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    max-width: 18ch;
+  }
+
+  .decorlux-grilla {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--borde-claro);
+    border-left: 1px solid var(--borde-claro);
+  }
+
+  .decorlux-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    min-height: 210px;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--borde-claro);
+    border-bottom: 1px solid var(--borde-claro);
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .decorlux-logo-caja {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.52;
+    transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
+  }
+
+  .decorlux-logo {
+    max-height: 60px;
+    max-width: 190px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .decorlux-wordmark {
+    font-family: var(--fuente-titulo);
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--marfil);
+  }
+
+  .decorlux-rubro {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--beige-texto);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .decorlux-item:hover,
+    .decorlux-item:focus-visible {
+      background: rgba(250, 247, 242, 0.04);
+    }
+
+    .decorlux-item:hover .decorlux-logo-caja,
+    .decorlux-item:focus-visible .decorlux-logo-caja {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .decorlux-item:hover .decorlux-rubro,
+    .decorlux-item:focus-visible .decorlux-rubro {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .decorlux-proximas {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .decorlux-proximas-label {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--beige-texto);
+  }
+
+  .decorlux-proximas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .decorlux-proxima-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 247, 242, 0.26);
+    color: var(--marfil);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: border-color 0.24s var(--ease-out), background-color 0.24s var(--ease-out);
+  }
+
+  .decorlux-proxima-pill small {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--beige-texto);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .decorlux-proxima-pill:hover {
+      background: rgba(250, 247, 242, 0.08);
+      border-color: rgba(250, 247, 242, 0.55);
+    }
+  }
+
+  /* 4. Visítanos */
+  .visitanos {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    background: var(--marfil);
+  }
+
+  .visitanos-reja {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .visitanos-titulo {
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    margin-bottom: 1rem;
+  }
+
+  .visitanos-apertura {
+    margin: 0 0 1.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--beige);
+    border-left: 3px solid var(--vino);
+    font-size: 0.94rem;
+    color: var(--vino);
+  }
+
+  .visitanos-nota-pendiente {
+    color: var(--tinta-suave);
+    font-size: 0.86rem;
+  }
+
+  .visitanos-datos {
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .visitanos-datos dt {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--vino-2);
+    margin-bottom: 0.2rem;
+  }
+
+  .visitanos-datos dd {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--tinta);
+  }
+
+  .visitanos-datos a {
+    color: var(--vino);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(83, 9, 10, 0.3);
+  }
+
+  .visitanos-sub {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+  }
+
+  .visitanos-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .visitanos-mapa-marco {
+    position: relative;
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--beige);
+  }
+
+  .visitanos-mapa-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .visitanos-mapa-btn {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    box-shadow: 0 10px 26px rgba(38, 18, 19, 0.2);
+  }
+
+  @media (max-width: 900px) {
+    .espacios-cabecera,
+    .espacios-grilla,
+    .visitanos-reja {
+      grid-template-columns: 1fr;
+    }
+
+    .decorlux-grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* En móvil el rubro siempre visible sin depender de hover */
+    .decorlux-logo-caja {
+      opacity: 0.92;
+    }
+
+    .decorlux-rubro {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .decorlux-grilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

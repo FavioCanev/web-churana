@@ -1,0 +1,201 @@
+---
+import { SITIO, enlaceWhatsapp } from '../data/sitio';
+
+const hrefWhatsapp = enlaceWhatsapp(
+  'Hola, quisiera más información sobre el showroom Churana.'
+);
+---
+
+<footer class="pie">
+  <div class="contenedor pie-reja">
+    <div class="pie-bloque-marca">
+      <a class="pie-logo" href="/">{SITIO.nombre}</a>
+      <p class="pie-subtitulo">{SITIO.subtitulo}</p>
+      <p class="pie-bajada">
+        Espacio curado de acabados, domótica, perfumería ambiental y paisajismo arquitectónico en
+        Cajamarca.
+      </p>
+    </div>
+
+    <div class="pie-columna">
+      <h2 class="pie-titulo">Recorrido</h2>
+      <ul class="pie-lista">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#espacios">Espacios y materiales</a></li>
+        <li><a href="/marcas/">Marcas aliadas</a></li>
+        <li><a href="/#visitanos">Visítanos</a></li>
+      </ul>
+    </div>
+
+    <div class="pie-columna">
+      <h2 class="pie-titulo">Showroom</h2>
+      <ul class="pie-lista pie-lista--texto">
+        <li>{SITIO.direccion}</li>
+        <li>
+          WhatsApp:{' '}
+          <a href={hrefWhatsapp} target="_blank" rel="noopener noreferrer">
+            {SITIO.whatsappNumero}
+          </a>
+        </li>
+        <li>
+          Correo: <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
+        </li>
+        <li>{SITIO.horario}</li>
+      </ul>
+    </div>
+
+    <div class="pie-columna">
+      <h2 class="pie-titulo">Respaldo 1903</h2>
+      <ul class="pie-lista">
+        <li>
+          <span>{SITIO.estudioWebLabel}</span>
+          <small class="pie-pendiente">{SITIO.estudioWebPendiente}</small>
+        </li>
+        <li>
+          <a href={SITIO.instagramUrl} target="_blank" rel="noopener noreferrer">
+            Instagram {SITIO.instagramHandle}
+          </a>
+        </li>
+        <li>
+          <a href={SITIO.facebookUrl} target="_blank" rel="noopener noreferrer">
+            Facebook 1903 Arquitectos
+          </a>
+        </li>
+        <li>
+          <span>Aviso de privacidad y accesibilidad</span>
+          <small class="pie-pendiente">{SITIO.estudioWebPendiente}</small>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenedor pie-base">
+    <p>© 2026 {SITIO.nombreCorto} · {SITIO.razonSocial} (RUC {SITIO.ruc})</p>
+    <a class="pie-subir" href="#arriba">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--beige);
+    color: var(--vino);
+    border-top: 1px solid var(--borde-sutil);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .pie-reja {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .pie-logo {
+    display: inline-block;
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .pie-subtitulo {
+    margin: 0.45rem 0 0.85rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vino-2);
+  }
+
+  .pie-bajada {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+  }
+
+  .pie-titulo {
+    margin: 0 0 0.9rem;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--vino-2);
+  }
+
+  .pie-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+  }
+
+  .pie-lista a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pie-lista a:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .pie-lista--texto li {
+    color: var(--tinta-suave);
+  }
+
+  .pie-lista--texto a {
+    color: var(--vino);
+    font-weight: 500;
+  }
+
+  .pie-pendiente {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--tinta-suave);
+  }
+
+  .pie-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--borde-sutil);
+    font-size: 0.84rem;
+    color: var(--tinta-suave);
+  }
+
+  .pie-base p {
+    margin: 0;
+  }
+
+  .pie-subir {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--vino);
+  }
+
+  @media (max-width: 960px) {
+    .pie-reja {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pie-reja {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

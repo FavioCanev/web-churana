@@ -1,0 +1,21 @@
+# Lista blanca: nada entra al repositorio público salvo lo permitido explícitamente.
+*
+
+!.gitignore
+!README.md
+!CHANGELOG.md
+!package.json
+!package-lock.json
+!astro.config.*
+!tsconfig.json
+
+!docs/
+!docs/**
+!src/
+!src/**
+!public/
+!public/**
+!tests/
+!tests/**
+!.github/
+!.github/**

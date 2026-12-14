@@ -1,0 +1,339 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MARCAS } from '../../data/marcas';
+
+const rubrosUnicos = Array.from(new Set(MARCAS.map((m) => m.rubro)));
+---
+
+<BaseLayout
+  titulo="Marcas | Churana"
+  descripcion="Conoce las marcas aliadas del showroom Churana en Cajamarca: acabados, domótica, aromatización, jardines verticales y próximas incorporaciones."
+  rutaActual="marcas"
+>
+  <section class="marcas-cabecera">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Marcas</span>
+      </nav>
+
+      <p class="ceja">Directorio del showroom</p>
+      <h1 class="titulo-editorial marcas-titulo">Marcas aliadas de Churana</h1>
+      <p class="marcas-intro">
+        Explora cada especialidad por marca. Dentro de cada ficha encontrarás su historia, líneas
+        de producto, precios o consulta directa, catálogos y proyectos de referencia.
+      </p>
+
+      <div class="filtros-rubro" role="group" aria-label="Filtrar marcas por rubro">
+        <button type="button" class="filtro-pill es-activo" data-rubro="todos" aria-pressed="true">
+          Todas ({MARCAS.length})
+        </button>
+        {
+          rubrosUnicos.map((rubro) => (
+            <button type="button" class="filtro-pill" data-rubro={rubro} aria-pressed="false">
+              {rubro}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="marcas-listado">
+    <div class="contenedor">
+      <div class="marcas-reja" data-marcas-lista>
+        {
+          MARCAS.map((marca) => (
+            <article class="marca-tarjeta" data-marca-rubro={marca.rubro}>
+              <div class="marca-tarjeta-media">
+                {marca.imagenDestacada ? (
+                  <Image
+                    src={marca.imagenDestacada}
+                    alt={`Referencia visual de ${marca.nombre}`}
+                    widths={[500, 800]}
+                    sizes="(max-width: 900px) 100vw, 400px"
+                    class="marca-tarjeta-img"
+                  />
+                ) : (
+                  <div class="marca-tarjeta-placeholder">
+                    <span>{marca.nombre}</span>
+                  </div>
+                )}
+
+                {marca.estadoLegal === 'pendiente-legal' && (
+                  <span class="etiqueta-proyeccion marca-estado-badge">Propuesta interna</span>
+                )}
+                {marca.proximamente && (
+                  <span class="etiqueta-proyeccion marca-estado-badge">Próximamente</span>
+                )}
+              </div>
+
+              <div class="marca-tarjeta-cuerpo">
+                <div class="marca-tarjeta-logo-fila">
+                  {marca.logoClaro ? (
+                    <img
+                      src={marca.logoClaro.src}
+                      width={marca.logoClaro.width}
+                      height={marca.logoClaro.height}
+                      alt={marca.nombre}
+                      class="marca-tarjeta-logo"
+                    />
+                  ) : (
+                    <span class="marca-tarjeta-wordmark">{marca.nombre}</span>
+                  )}
+                </div>
+
+                <p class="ceja marca-rubro">{marca.rubro}</p>
+                <h2 class="titulo-editorial marca-nombre">{marca.nombre}</h2>
+                <p class="marca-desc">{marca.descripcionCorta}</p>
+
+                <div class="marca-metricas">
+                  {marca.proximamente ? (
+                    <span>Ficha y catálogo pendientes</span>
+                  ) : (
+                    <>
+                      <span>{marca.productos.length} productos</span>
+                      {marca.proyectos.length > 0 && (
+                        <span>· {marca.proyectos.length} proyectos</span>
+                      )}
+                    </>
+                  )}
+                </div>
+
+                <a class="boton boton--vino marca-link" href={`/marcas/${marca.slug}/`}>
+                  {marca.proximamente ? 'Ver estado' : 'Explorar marca →'}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .marcas-cabecera {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--marfil);
+    border-bottom: 1px solid var(--borde-sutil);
+  }
+
+  .migas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+
+  .migas a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .migas a:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .marcas-titulo {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .marcas-intro {
+    margin: 0 0 2rem;
+    max-width: 60ch;
+    color: var(--tinta-suave);
+    font-size: 1.02rem;
+  }
+
+  .filtros-rubro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .filtro-pill {
+    min-height: 40px;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 9, 10, 0.24);
+    background: transparent;
+    color: var(--vino);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .filtro-pill.es-activo {
+    background: var(--vino);
+    color: var(--marfil);
+    border-color: var(--vino);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filtro-pill:not(.es-activo):hover {
+      background: var(--beige);
+    }
+  }
+
+  .marcas-listado {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--beige);
+  }
+
+  .marcas-reja {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .marca-tarjeta {
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .marca-tarjeta[hidden] {
+    display: none;
+  }
+
+  .marca-tarjeta-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--vino);
+    overflow: hidden;
+  }
+
+  .marca-tarjeta-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .marca-tarjeta-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--beige-texto);
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+  }
+
+  .marca-estado-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .marca-tarjeta-cuerpo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  .marca-tarjeta-logo-fila {
+    height: 36px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .marca-tarjeta-logo {
+    max-height: 32px;
+    max-width: 145px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .marca-tarjeta-wordmark {
+    font-family: var(--fuente-titulo);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--vino);
+  }
+
+  .marca-rubro {
+    margin-bottom: 0.35rem;
+  }
+
+  .marca-nombre {
+    font-size: 1.95rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .marca-desc {
+    margin: 0 0 1.25rem;
+    color: var(--tinta-suave);
+    font-size: 0.94rem;
+    flex: 1 1 auto;
+  }
+
+  .marca-metricas {
+    margin-bottom: 1.2rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--borde-sutil);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--vino-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .marca-link {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 1020px) {
+    .marcas-reja {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .marcas-reja {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const botones = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rubro]'));
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-marca-rubro]'));
+
+  botones.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rubro = btn.dataset.rubro ?? 'todos';
+      botones.forEach((b) => {
+        const activo = b === btn;
+        b.classList.toggle('es-activo', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      tarjetas.forEach((t) => {
+        const coincide = rubro === 'todos' || t.dataset.marcaRubro === rubro;
+        t.hidden = !coincide;
+      });
+    });
+  });
+</script>
