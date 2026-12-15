@@ -270,6 +270,7 @@ const rubrosUnicos = Array.from(new Set(MARCAS.map((m) => m.rubro)));
     position: absolute;
     top: 0.85rem;
     left: 0.85rem;
+    pointer-events: none;
   }
 
   .marca-tarjeta-cuerpo {
@@ -338,6 +339,7 @@ const rubrosUnicos = Array.from(new Set(MARCAS.map((m) => m.rubro)));
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 3;
   }
 
   @media (max-width: 1020px) {

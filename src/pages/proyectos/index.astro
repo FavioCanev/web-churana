@@ -1,0 +1,441 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITIO, enlaceWhatsapp } from '../../data/sitio';
+import { MARCAS } from '../../data/marcas';
+
+function clasificarTipologia(tipo?: string): 'residencial' | 'comercial' | 'institucional' {
+  const t = (tipo ?? '').toLowerCase();
+  if (t.includes('feria') || t.includes('comercial') || t.includes('restaurante')) {
+    return 'comercial';
+  }
+  if (t.includes('oficina') || t.includes('institucional') || t.includes('educativo')) {
+    return 'institucional';
+  }
+  return 'residencial';
+}
+
+const proyectosReales = MARCAS.flatMap((marca) =>
+  marca.proyectos.map((proyecto) => ({
+    ...proyecto,
+    marcaNombre: marca.nombre,
+    marcaSlug: marca.slug,
+    categoria: clasificarTipologia(proyecto.tipo),
+  }))
+);
+
+const conteoResidencial = proyectosReales.filter((p) => p.categoria === 'residencial').length;
+const conteoComercial = proyectosReales.filter((p) => p.categoria === 'comercial').length;
+const conteoInstitucional = proyectosReales.filter((p) => p.categoria === 'institucional').length;
+
+const hrefVisita = enlaceWhatsapp(
+  'Hola, vi la galería de proyectos en Churana y quisiera agendar una asesoría en el showroom.'
+);
+---
+
+<BaseLayout
+  titulo="Proyectos | Churana"
+  descripcion="Proyectos ejecutados con las marcas aliadas del showroom Churana en Cajamarca y el Perú."
+  rutaActual="proyectos"
+>
+  <section class="proyectos-cabecera">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Proyectos</span>
+      </nav>
+
+      <p class="ceja">Aplicaciones reales</p>
+      <h1 class="titulo-editorial proyectos-titulo">
+        Proyectos ejecutados con nuestras marcas aliadas
+      </h1>
+      <p class="proyectos-intro">
+        Revisa cómo se aplican los acabados, sistemas de automatización y soluciones del showroom en
+        obras reales. Al seleccionar cualquier proyecto irás a la ficha completa de su marca.
+      </p>
+
+      <div class="filtros-rubro" role="tablist" aria-label="Filtrar proyectos por tipología">
+        <button
+          type="button"
+          class="filtro-pill es-activo"
+          data-proyecto-filtro="todos"
+          role="tab"
+          aria-selected="true"
+        >
+          Todos ({proyectosReales.length})
+        </button>
+        <button
+          type="button"
+          class="filtro-pill"
+          data-proyecto-filtro="residencial"
+          role="tab"
+          aria-selected="false"
+        >
+          Residencial ({conteoResidencial})
+        </button>
+        <button
+          type="button"
+          class="filtro-pill"
+          data-proyecto-filtro="comercial"
+          role="tab"
+          aria-selected="false"
+        >
+          Comercial y Feria ({conteoComercial})
+        </button>
+        <button
+          type="button"
+          class="filtro-pill"
+          data-proyecto-filtro="institucional"
+          role="tab"
+          aria-selected="false"
+        >
+          Oficinas e Institucional ({conteoInstitucional})
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="proyectos-listado">
+    <div class="contenedor">
+      <div class="proyectos-grilla">
+        {
+          proyectosReales.map((p) => (
+            <article class="proyecto-tarjeta" data-proyecto-categoria={p.categoria}>
+              <div class="proyecto-media">
+                {p.imagen ? (
+                  <Image
+                    src={p.imagen}
+                    alt={`${p.nombre} — ${p.marcaNombre}`}
+                    widths={[480, 760]}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 33vw"
+                    class="proyecto-img"
+                  />
+                ) : (
+                  <div class="proyecto-sin-foto">
+                    <span>{p.soloVideo ? 'Registro en video' : 'Fotografía pendiente'}</span>
+                  </div>
+                )}
+                <span class="proyecto-marca-pill">{p.marcaNombre}</span>
+              </div>
+
+              <div class="proyecto-cuerpo">
+                <div class="proyecto-meta">
+                  {p.tipo && <span>{p.tipo}</span>}
+                  {p.ciudad && <span>· {p.ciudad}</span>}
+                  {p.anio && <span>· {p.anio}</span>}
+                </div>
+                <h2 class="proyecto-nombre">{p.nombre}</h2>
+                {p.productosUsados && <p class="proyecto-productos">{p.productosUsados}</p>}
+                <a class="proyecto-enlace" href={`/marcas/${p.marcaSlug}/#proyectos`}>
+                  Ver en ficha de {p.marcaNombre} →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="proyectos-cierre">
+    <div class="contenedor proyectos-cierre-reja">
+      <div>
+        <p class="ceja">Showroom en Cajamarca</p>
+        <h2 class="titulo-editorial proyectos-cierre-titulo">
+          ¿Quieres revisar las muestras de estos materiales en persona?
+        </h2>
+        <p class="proyectos-cierre-sub">
+          Te atendemos en {SITIO.direccion} · Apertura prevista: {SITIO.aperturaPrevista}.
+        </p>
+      </div>
+      <div class="proyectos-cierre-acciones">
+        <a class="boton boton--vino" href={hrefVisita} target="_blank" rel="noopener noreferrer">
+          Agendar visita
+        </a>
+        <a class="boton boton--borde-oscuro" href="/marcas/">Ver marcas aliadas</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .proyectos-cabecera {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--marfil);
+    border-bottom: 1px solid var(--borde-sutil);
+  }
+
+  .migas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+
+  .migas a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .migas a:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .proyectos-titulo {
+    font-size: clamp(2.4rem, 5vw, 3.85rem);
+    margin-bottom: 0.9rem;
+    max-width: 24ch;
+  }
+
+  .proyectos-intro {
+    margin: 0 0 2rem;
+    max-width: 62ch;
+    color: var(--tinta-suave);
+    font-size: 1.02rem;
+  }
+
+  .filtros-rubro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .filtro-pill {
+    min-height: 40px;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 9, 10, 0.24);
+    background: transparent;
+    color: var(--vino);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .filtro-pill.es-activo {
+    background: var(--vino);
+    color: var(--marfil);
+    border-color: var(--vino);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filtro-pill:not(.es-activo):hover {
+      background: var(--beige);
+    }
+  }
+
+  .proyectos-listado {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--beige);
+  }
+
+  .proyectos-grilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .proyecto-tarjeta {
+    position: relative;
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition:
+      transform 0.24s var(--ease-out),
+      border-color 0.24s var(--ease-out),
+      box-shadow 0.24s var(--ease-out);
+  }
+
+  .proyecto-tarjeta[hidden] {
+    display: none;
+  }
+
+  .proyecto-tarjeta:focus-within {
+    border-color: var(--vino);
+    box-shadow: 0 12px 28px rgba(38, 18, 19, 0.12);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .proyecto-tarjeta:hover {
+      transform: translateY(-3px);
+      border-color: rgba(83, 9, 10, 0.34);
+      box-shadow: 0 14px 32px rgba(38, 18, 19, 0.1);
+    }
+
+    .proyecto-tarjeta:hover .proyecto-img {
+      transform: scale(1.03);
+    }
+  }
+
+  .proyecto-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--vino);
+    overflow: hidden;
+  }
+
+  .proyecto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .proyecto-sin-foto {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    color: var(--beige-texto);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .proyecto-marca-pill {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(38, 18, 19, 0.84);
+    color: var(--marfil);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    pointer-events: none;
+  }
+
+  .proyecto-cuerpo {
+    padding: 1.35rem 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+  }
+
+  .proyecto-meta {
+    font-size: 0.78rem;
+    color: var(--vino-2);
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .proyecto-nombre {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: 1.42rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--tinta);
+  }
+
+  .proyecto-productos {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--tinta-suave);
+    line-height: 1.55;
+    flex: 1 1 auto;
+  }
+
+  .proyecto-enlace {
+    margin-top: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--vino);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .proyecto-enlace::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+
+  .proyectos-cierre {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+    background: var(--marfil);
+    border-top: 1px solid var(--borde-sutil);
+  }
+
+  .proyectos-cierre-reja {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .proyectos-cierre-titulo {
+    margin: 0.45rem 0 0.4rem;
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    max-width: 28ch;
+  }
+
+  .proyectos-cierre-sub {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--tinta-suave);
+  }
+
+  .proyectos-cierre-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 1020px) {
+    .proyectos-grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .proyectos-grilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-proyecto-filtro]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-proyecto-categoria]'));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filtro = tab.dataset.proyectoFiltro;
+      tabs.forEach((t) => {
+        const activo = t === tab;
+        t.classList.toggle('es-activo', activo);
+        t.setAttribute('aria-selected', activo ? 'true' : 'false');
+      });
+
+      cards.forEach((card) => {
+        const coincide = filtro === 'todos' || card.dataset.proyectoCategoria === filtro;
+        card.hidden = !coincide;
+      });
+    });
+  });
+</script>

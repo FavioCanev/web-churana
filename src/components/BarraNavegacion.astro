@@ -3,7 +3,7 @@ import { SITIO, enlaceWhatsapp } from '../data/sitio';
 
 interface Props {
   sobrePortada?: boolean;
-  rutaActual?: 'inicio' | 'marcas' | 'marca';
+  rutaActual?: 'inicio' | 'marcas' | 'marca' | 'proyectos';
 }
 
 const { sobrePortada = false, rutaActual = 'inicio' } = Astro.props;
@@ -11,6 +11,7 @@ const { sobrePortada = false, rutaActual = 'inicio' } = Astro.props;
 const enlaces = [
   { href: '/#espacios', label: 'Espacios', key: 'espacios' },
   { href: '/marcas/', label: 'Marcas', key: 'marcas' },
+  { href: '/proyectos/', label: 'Proyectos', key: 'proyectos' },
   { href: '/#visitanos', label: 'Visítanos', key: 'visitanos' },
 ];
 
@@ -38,7 +39,8 @@ const hrefVisita = enlaceWhatsapp(
       {
         enlaces.map((item) => {
           const esActivo =
-            (rutaActual === 'marcas' || rutaActual === 'marca') && item.key === 'marcas';
+            ((rutaActual === 'marcas' || rutaActual === 'marca') && item.key === 'marcas') ||
+            (rutaActual === 'proyectos' && item.key === 'proyectos');
           return (
             <a
               href={item.href}
@@ -104,7 +106,8 @@ const hrefVisita = enlaceWhatsapp(
     <nav class="menu-movil-links" aria-label="Navegación móvil">
       <a href="/" data-menu-cerrar>Inicio</a>
       <a href="/#espacios" data-menu-cerrar>Espacios y materiales</a>
-      <a href="/marcas/" data-menu-cerrar>Marcas aliadas</a>
+      <a href="/marcas/" data-menu-cerrar aria-current={rutaActual === 'marcas' || rutaActual === 'marca' ? 'page' : undefined}>Marcas aliadas</a>
+      <a href="/proyectos/" data-menu-cerrar aria-current={rutaActual === 'proyectos' ? 'page' : undefined}>Proyectos</a>
       <a href="/#visitanos" data-menu-cerrar>Visítanos</a>
     </nav>
 
