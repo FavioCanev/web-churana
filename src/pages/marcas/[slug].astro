@@ -23,22 +23,21 @@ for (const p of marca.productos) {
   conteoPorLinea.set(p.linea, (conteoPorLinea.get(p.linea) ?? 0) + 1);
 }
 
-const atiendeDirecto =
-  marca.comercial.atencionWeb.toLowerCase().includes('derivación') && marca.contactoPublico.whatsapp;
-
-const telefonoConsulta = atiendeDirecto ? marca.contactoPublico.whatsapp! : undefined;
+const telefonoMarca = marca.contactoPublico.whatsapp?.trim() || undefined;
 
 function enlaceProducto(nombreProducto: string) {
   return enlaceWhatsapp(
-    `Hola, quisiera consultar por "${nombreProducto}" de ${marca.nombre} visto en Churana.`,
-    telefonoConsulta
+    `Hola, vi el producto "${nombreProducto}" de ${marca.nombre} en el showroom Churana y quisiera más información.`,
+    telefonoMarca
   );
 }
 
-const enlaceGeneralMarca = enlaceWhatsapp(
-  `Hola, quisiera información y cotización sobre ${marca.nombre} en Churana.`,
-  telefonoConsulta
-);
+const enlaceGeneralMarca = telefonoMarca
+  ? enlaceWhatsapp(
+      `Hola, quisiera información y cotización sobre ${marca.nombre} desde el showroom Churana.`,
+      telefonoMarca
+    )
+  : undefined;
 ---
 
 <BaseLayout
@@ -106,14 +105,18 @@ const enlaceGeneralMarca = enlaceWhatsapp(
           </div>
 
           <div class="marca-hero-acciones">
-            <a
-              class="boton boton--vino"
-              href={enlaceGeneralMarca}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Consultar por WhatsApp
-            </a>
+            {
+              enlaceGeneralMarca && (
+                <a
+                  class="boton boton--vino"
+                  href={enlaceGeneralMarca}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar por WhatsApp
+                </a>
+              )
+            }
             {
               marca.productos.length > 0 && (
                 <a class="boton boton--borde-vino" href="#productos-marca">
@@ -276,14 +279,16 @@ const enlaceGeneralMarca = enlaceWhatsapp(
                         <strong>Consultar precio</strong>
                       )}
                     </div>
-                    <a
-                      class="boton boton--borde-vino producto-cta"
-                      href={enlaceProducto(prod.nombre)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Consultar
-                    </a>
+                    {telefonoMarca && (
+                      <a
+                        class="boton boton--borde-vino producto-cta"
+                        href={enlaceProducto(prod.nombre)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Consultar
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -393,6 +398,17 @@ const enlaceGeneralMarca = enlaceWhatsapp(
                     </p>
                   )}
                   {proy.notaMedia && <p class="proyecto-nota">{proy.notaMedia}</p>}
+                  {proy.enlaceVideo && (
+                    <a
+                      class="boton boton--borde-vino"
+                      style="align-self: flex-start; margin-top: 0.45rem;"
+                      href={proy.enlaceVideo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver video ↗
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -492,14 +508,18 @@ const enlaceGeneralMarca = enlaceWhatsapp(
         </div>
 
         <div class="contacto-acciones">
-          <a
-            class="boton boton--vino"
-            href={enlaceGeneralMarca}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {atiendeDirecto ? `Escribir a ${marca.nombre}` : 'Consultar por WhatsApp Churana'}
-          </a>
+          {
+            enlaceGeneralMarca && (
+              <a
+                class="boton boton--vino"
+                href={enlaceGeneralMarca}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir a {marca.nombre}
+              </a>
+            )
+          }
           <a class="boton boton--borde-vino" href="/marcas/">← Todas las marcas</a>
         </div>
       </div>

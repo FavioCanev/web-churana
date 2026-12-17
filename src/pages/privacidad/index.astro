@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITIO } from '../../data/sitio';
+---
+
+<BaseLayout
+  titulo="Aviso de privacidad | Churana"
+  descripcion="Información sobre tratamiento de datos personales y funcionamiento del sitio web del showroom Churana."
+>
+  <section class="legal-cabecera">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Aviso de privacidad</span>
+      </nav>
+
+      <p class="ceja">Información legal</p>
+      <h1 class="titulo-editorial legal-titulo">Aviso de privacidad</h1>
+      <p class="legal-intro">
+        Cómo funciona este sitio informativo y qué ocurre cuando decides escribirnos o contactar a
+        una marca aliada.
+      </p>
+    </div>
+  </section>
+
+  <section class="legal-cuerpo">
+    <div class="contenedor legal-columna">
+      <article class="legal-bloque">
+        <h2>Responsable del showroom</h2>
+        <p>
+          El showroom {SITIO.nombreCorto} es operado por <strong>{SITIO.razonSocial}</strong> (RUC{' '}
+          {SITIO.ruc}), con sede en {SITIO.direccion}.
+        </p>
+      </article>
+
+      <article class="legal-bloque">
+        <h2>Cookies y medición</h2>
+        <p>
+          Este sitio es estático e informativo: no utiliza cookies publicitarias, rastreadores ni
+          analítica de terceros que recopilen tu navegación personal.
+        </p>
+      </article>
+
+      <article class="legal-bloque">
+        <h2>Qué datos recibimos y cómo derivamos consultas</h2>
+        <p>
+          No contamos con formularios que almacenen información en una base de datos propia. Si
+          agendas una visita o asesoría en el showroom por WhatsApp o correo electrónico, recibimos
+          únicamente los datos que decidas compartir para coordinar la atención.
+        </p>
+        <p>
+          1903 Arquitectos S.A.C. no comercializa productos directamente: cuando consultas un
+          producto en la ficha de una marca aliada con WhatsApp habilitado, el enlace te dirige de
+          forma directa al canal de dicha marca, aplicándose sus propias condiciones de atención.
+        </p>
+      </article>
+
+      <article class="legal-bloque">
+        <h2>Enlaces externos</h2>
+        <p>
+          Al abrir enlaces hacia WhatsApp, Google Maps, redes sociales o sitios web de marcas
+          aliadas, sales de este dominio y pasan a regir las políticas de privacidad de cada
+          plataforma o empresa.
+        </p>
+      </article>
+
+      <article class="legal-bloque">
+        <h2>Tus derechos (Ley N.° 29733)</h2>
+        <p>
+          De acuerdo con la Ley de Protección de Datos Personales del Perú (Ley N.° 29733), puedes
+          solicitar acceso, rectificación o eliminación de cualquier dato enviado por correo o
+          WhatsApp escribiendo a{' '}
+          <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-cabecera {
+    padding-top: clamp(6.5rem, 11vw, 8.5rem);
+    padding-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+    background: var(--marfil);
+    border-bottom: 1px solid var(--borde-sutil);
+  }
+
+  .migas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+
+  .migas a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .migas a:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .legal-titulo {
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .legal-intro {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--tinta-suave);
+    font-size: 1.02rem;
+  }
+
+  .legal-cuerpo {
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+    background: var(--beige);
+  }
+
+  .legal-columna {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 78ch;
+    margin-inline: 0;
+  }
+
+  .legal-bloque {
+    background: var(--marfil);
+    border: 1px solid var(--borde-sutil);
+    border-radius: var(--radio);
+    padding: clamp(1.4rem, 2.8vw, 2rem);
+  }
+
+  .legal-bloque h2 {
+    margin: 0 0 0.65rem;
+    font-family: var(--fuente-titulo);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--vino);
+  }
+
+  .legal-bloque p {
+    margin: 0;
+    color: var(--tinta-suave);
+    line-height: 1.68;
+  }
+
+  .legal-bloque p + p {
+    margin-top: 0.85rem;
+  }
+
+  .legal-bloque a {
+    color: var(--vino);
+    font-weight: 500;
+  }
+</style>

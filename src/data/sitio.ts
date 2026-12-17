@@ -21,7 +21,7 @@ export const SITIO = {
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jr.+Amancaes+262+Cajamarca+Peru',
   estudioWebLabel: '1903 Arquitectos',
-  estudioWebPendiente: 'enlace en preparación',
+  estudioWebUrl: 'https://faviocanev.github.io/web-1903-arquitectos/',
 } as const;
 
 export function enlaceWhatsapp(

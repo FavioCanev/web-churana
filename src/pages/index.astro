@@ -59,6 +59,15 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
         loading="eager"
       />
       <div class="portada-velo" aria-hidden="true"></div>
+      <svg
+        class="portada-marco-svg"
+        aria-hidden="true"
+        viewBox="0 0 1200 700"
+        preserveAspectRatio="none"
+      >
+        <rect class="portada-marco-trazo" x="28" y="28" width="1144" height="644" rx="8" />
+        <line class="portada-marco-cruz" x1="28" y1="600" x2="1172" y2="600" />
+      </svg>
     </div>
 
     <div class="contenedor portada-contenido">
@@ -276,17 +285,20 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
         </a>
       </div>
 
-      <ol class="pasos-grilla">
-        {
-          PASOS_VISITA.map((paso) => (
-            <li class="paso-tarjeta">
-              <span class="paso-numero">{paso.numero}</span>
-              <h3 class="paso-titulo">{paso.titulo}</h3>
-              <p class="paso-desc">{paso.descripcion}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="pasos-contenedor" data-pasos-anim>
+        <div class="pasos-linea" aria-hidden="true"></div>
+        <ol class="pasos-grilla">
+          {
+            PASOS_VISITA.map((paso) => (
+              <li class="paso-tarjeta">
+                <span class="paso-numero">{paso.numero}</span>
+                <h3 class="paso-titulo">{paso.titulo}</h3>
+                <p class="paso-desc">{paso.descripcion}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -397,6 +409,7 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
 
         <div class="visitanos-mapa-tarjeta">
           <p class="visitanos-mapa-dir">
+            <span class="visitanos-pin-pulso" aria-hidden="true"></span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
             </svg>
@@ -440,6 +453,86 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
     height: 100%;
     object-fit: cover;
     object-position: center 42%;
+    animation: portadaZoom 1.6s var(--ease-out) both;
+  }
+
+  .portada-marco-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .portada-marco-trazo {
+    fill: none;
+    stroke: rgba(250, 247, 242, 0.22);
+    stroke-width: 1;
+    stroke-dasharray: 3600;
+    stroke-dashoffset: 3600;
+    animation: trazarMarco 1.15s var(--ease-out) 0.15s forwards;
+  }
+
+  .portada-marco-cruz {
+    stroke: rgba(250, 247, 242, 0.14);
+    stroke-width: 1;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: trazarLinea 1s var(--ease-out) 0.45s forwards;
+  }
+
+  .portada-meta {
+    animation: entradaSuave 0.55s var(--ease-out) 0.12s both;
+  }
+
+  .portada-titulo {
+    animation: revelarTitulo 0.75s var(--ease-out) 0.2s both;
+  }
+
+  .portada-bajada {
+    animation: entradaSuave 0.6s var(--ease-out) 0.34s both;
+  }
+
+  .portada-acciones {
+    animation: entradaSuave 0.6s var(--ease-out) 0.44s both;
+  }
+
+  @keyframes portadaZoom {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes trazarMarco {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes trazarLinea {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes revelarTitulo {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0% 0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes entradaSuave {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .portada-velo {
@@ -846,13 +939,56 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
     max-width: 22ch;
   }
 
+  .pasos-contenedor {
+    position: relative;
+  }
+
+  .pasos-linea {
+    position: absolute;
+    top: 2.9rem;
+    left: 2.2rem;
+    right: 2.2rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--vino) 0%, rgba(83, 9, 10, 0.28) 100%);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.85s var(--ease-out);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .pasos-contenedor.es-visible .pasos-linea {
+    transform: scaleX(1);
+  }
+
   .pasos-grilla {
+    position: relative;
+    z-index: 1;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .pasos-contenedor[data-pasos-anim].con-js .paso-tarjeta {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  }
+
+  .pasos-contenedor[data-pasos-anim].con-js.es-visible .paso-tarjeta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pasos-contenedor[data-pasos-anim].con-js.es-visible .paso-tarjeta:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+
+  .pasos-contenedor[data-pasos-anim].con-js.es-visible .paso-tarjeta:nth-child(3) {
+    transition-delay: 0.24s;
   }
 
   .paso-tarjeta {
@@ -1008,11 +1144,74 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
     flex-shrink: 0;
   }
 
+  .visitanos-pin-pulso {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--vino);
+    flex-shrink: 0;
+  }
+
+  .visitanos-pin-pulso::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 1.5px solid var(--vino);
+    animation: pulsoPin 2.2s var(--ease-out) infinite;
+  }
+
+  @keyframes pulsoPin {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.75;
+    }
+    75%,
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada-imagen,
+    .portada-marco-trazo,
+    .portada-marco-cruz,
+    .portada-meta,
+    .portada-titulo,
+    .portada-bajada,
+    .portada-acciones,
+    .visitanos-pin-pulso::after {
+      animation: none;
+    }
+
+    .portada-marco-trazo,
+    .portada-marco-cruz {
+      stroke-dashoffset: 0;
+    }
+
+    .pasos-linea {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .pasos-contenedor[data-pasos-anim].con-js .paso-tarjeta {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
   .visitanos-mapa-btn {
     white-space: nowrap;
   }
 
   @media (max-width: 900px) {
+    .pasos-linea {
+      display: none;
+    }
+
     .espacios-cabecera,
     .espacios-grilla,
     .asesoria-reja,
@@ -1080,3 +1279,26 @@ const mapaFondo = await getImage({ src: mapaEstudio, format: 'webp', width: 2000
     }
   }
 </style>
+
+<script>
+  const pasosContenedor = document.querySelector<HTMLElement>('[data-pasos-anim]');
+  if (pasosContenedor) {
+    if ('IntersectionObserver' in window) {
+      pasosContenedor.classList.add('con-js');
+      const obs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              pasosContenedor.classList.add('es-visible');
+              obs.disconnect();
+            }
+          }
+        },
+        { threshold: 0.22 }
+      );
+      obs.observe(pasosContenedor);
+    } else {
+      pasosContenedor.classList.add('es-visible');
+    }
+  }
+</script>

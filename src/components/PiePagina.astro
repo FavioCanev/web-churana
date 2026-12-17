@@ -49,8 +49,9 @@ const hrefWhatsapp = enlaceWhatsapp(
       <h2 class="pie-titulo">Respaldo 1903</h2>
       <ul class="pie-lista">
         <li>
-          <span>{SITIO.estudioWebLabel}</span>
-          <small class="pie-pendiente">{SITIO.estudioWebPendiente}</small>
+          <a href={SITIO.estudioWebUrl} target="_blank" rel="noopener noreferrer">
+            {SITIO.estudioWebLabel}
+          </a>
         </li>
         <li class="pie-redes-fila">
           <a
@@ -81,8 +82,10 @@ const hrefWhatsapp = enlaceWhatsapp(
           </a>
         </li>
         <li>
-          <span>Aviso de privacidad y accesibilidad</span>
-          <small class="pie-pendiente">{SITIO.estudioWebPendiente}</small>
+          <a href="/privacidad/">Aviso de privacidad</a>
+        </li>
+        <li>
+          <a href="/accesibilidad/">Accesibilidad</a>
         </li>
       </ul>
     </div>

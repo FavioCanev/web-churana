@@ -113,7 +113,13 @@ const hrefVisita = enlaceWhatsapp(
                   />
                 ) : (
                   <div class="proyecto-sin-foto">
-                    <span>{p.soloVideo ? 'Registro en video' : 'Fotografía pendiente'}</span>
+                    <span>
+                      {p.enlaceVideo
+                        ? 'Video disponible'
+                        : p.soloVideo
+                          ? 'Registro en video'
+                          : 'Fotografía pendiente'}
+                    </span>
                   </div>
                 )}
                 <span class="proyecto-marca-pill">{p.marcaNombre}</span>
@@ -127,7 +133,7 @@ const hrefVisita = enlaceWhatsapp(
                 </div>
                 <h2 class="proyecto-nombre">{p.nombre}</h2>
                 {p.productosUsados && <p class="proyecto-productos">{p.productosUsados}</p>}
-                <a class="proyecto-enlace" href={`/marcas/${p.marcaSlug}/#proyectos`}>
+                <a class="proyecto-enlace" href={`/marcas/${p.marcaSlug}/#proyectos-marca`}>
                   Ver en ficha de {p.marcaNombre} →
                 </a>
               </div>

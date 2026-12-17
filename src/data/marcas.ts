@@ -17,6 +17,13 @@ import dcorProyIvanna from '../assets/marcas/dcormural/proy-ivanna.webp';
 import spautomLogoBlanco from '../assets/marcas/spautom/logo-blanco.png';
 import spautomLogoVino from '../assets/marcas/spautom/logo.png';
 import spautomSource10 from '../assets/marcas/spautom/source10.webp';
+import spautomSource7 from '../assets/marcas/spautom/source7.webp';
+import spautomSourceMini from '../assets/marcas/spautom/source-mini.webp';
+import spautomSm08 from '../assets/marcas/spautom/cerradura-sm08.webp';
+import spautomSk08 from '../assets/marcas/spautom/cerradura-sk08.webp';
+import spautomSt7 from '../assets/marcas/spautom/cerradura-st7.webp';
+import spautomS7fa from '../assets/marcas/spautom/cerradura-s7fa.webp';
+import spautomSam2 from '../assets/marcas/spautom/cerradura-sam2.webp';
 
 import admosferaDifusores from '../assets/marcas/admosfera/difusores.webp';
 import admosferaBotella from '../assets/marcas/admosfera/botella.webp';
@@ -57,6 +64,7 @@ export interface ProyectoMarca {
   descripcion?: string;
   imagen?: ImageMetadata;
   soloVideo?: boolean;
+  enlaceVideo?: string;
   notaMedia?: string;
 }
 
@@ -836,8 +844,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro, verde, azul',
         consultaDirecta: true,
         garantia: '3 a 4 años',
-        imagen: spautomSource10,
-        notaImagen: 'Imagen referencial de la familia Source hasta completar descarga',
+        imagen: spautomSource7,
       },
       {
         id: 'source-mini',
@@ -847,6 +854,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomSourceMini,
       },
       {
         id: 'parlante-roca',
@@ -865,6 +873,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomSm08,
       },
       {
         id: 'shw-sk08',
@@ -874,6 +883,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomSk08,
       },
       {
         id: 'shw-st7',
@@ -883,6 +893,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomSt7,
       },
       {
         id: 'shw-s7fa',
@@ -892,6 +903,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomS7fa,
       },
       {
         id: 'shw-sam2',
@@ -902,6 +914,7 @@ export const MARCAS: Marca[] = [
         acabados: 'Negro',
         consultaDirecta: true,
         garantia: '3 a 4 años',
+        imagen: spautomSam2,
       },
     ],
     catalogosPdf: [],
@@ -916,6 +929,7 @@ export const MARCAS: Marca[] = [
         arquitecto: 'Mario Duarte Arquitecto',
         descripcion: 'Proyecto residencial con control de iluminación, audio, climatización y cortinas.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1jHkQFFAWdZfKr02xaJeKSj6-v3w9m9BH/view?usp=drive_link',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -928,6 +942,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Vivienda de 4 pisos con iluminación automatizada, rollers, audio en zona de parrilla y bombas de piscina.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1GEbLlS58hyEHAKux6PiqHc5Q4Ie3kz7z/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -940,6 +955,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Automatización integral de luces, rollers, audio, pizarra y cerradura smart en el auditorio.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1NxzJXvZ7_Yo2xd50JqPJdWoeBM8Bh2it/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -952,6 +968,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Dos laboratorios con integración de iluminación, audio, TV, pizarra smart, climatización y rollers.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1jBB_JmXAuAMJeCC3VD581oqBWRxoAw7R/view?usp=drive_link',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -964,6 +981,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Automatización de luces, aire acondicionado, audio, TV y rollers programados por horarios.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/14CWkhs3dLAo1sKdWz291TrJ6_SQQYJI4/view?usp=drive_link',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -976,6 +994,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Showroom acondicionado con iluminación, audio, climatización, chimenea, proyector y aromatizadores.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1GgjGtsNXcA0R_HMXdiie2CZKTkvIv36N/view?usp=drive_link',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -989,6 +1008,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Salón temático en la feria DIP con escenas domóticas integradas de luz y audio.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1zqM8_KViuXuDmcHaijGFg6IxlCSRz59C/view?usp=drive_link',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -1002,6 +1022,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Stand temático en Expodeco 2025 con automatización de iluminación, audio y cortinas.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/16IabLOrKsk6G8WEgX_y-P22XTIjHgOa6/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -1015,6 +1036,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Salón temático para CASACOR 2026 con escenas lumínicas, audio y exhibición de paneles domóticos.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1NkDcfR1mwuO_bzahyhXU9SBww4fmuIc9/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -1026,6 +1048,7 @@ export const MARCAS: Marca[] = [
         productosUsados: 'HDL Buspro Wireless',
         descripcion: 'Implementación de vidrio inteligente (smart film) en sala de reuniones principal.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1xt2TdVdOlb_s6ovO8KcQSEAkgFl1MWeT/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
       {
@@ -1038,6 +1061,7 @@ export const MARCAS: Marca[] = [
         descripcion:
           'Monitoreo de consumo eléctrico y escenas domóticas para luces, audio y aire acondicionado.',
         soloVideo: true,
+        enlaceVideo: 'https://drive.google.com/file/d/1s6g337rNOmKlZ168O-TVV351EYiFePfZ/view?usp=sharing',
         notaMedia: 'Video de referencia entregado en Drive por la marca',
       },
     ],
